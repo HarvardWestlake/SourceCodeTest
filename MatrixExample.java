@@ -12,15 +12,15 @@ public class MatrixExample {
                 { 73, 18, 2, 2, 5, 11 }
         };
 
-        int numRows = 6;
-        int numCols = 7;
+        int numRows = 7;
+        int numCols = 6;
 
-        int[][] matrix2 = generateRandomMatrix(numRows, numCols);
+        int[][] matrix2 = generateRandomMatrix(numCols, numRows);
         int[][] result = multiplyMatrices(matrix, matrix2);
 
         System.out.println("result length: " + result.length + " x " + result[0].length);
         for (int i = 0; i < result.length; i++) {
-            for (int j = 0; j < result[i].length; i++) {
+            for (int j = 0; j < result[i].length; j++) {
                 System.out.print(result[i][j] + " ");
             }
             System.out.println();
@@ -31,8 +31,8 @@ public class MatrixExample {
     public static int[][] multiplyMatrices(int[][] matrix1, int[][] matrix2) {
         int rows1 = matrix1.length;
         int cols1 = matrix1[0].length;
-        int rows2 = matrix2.length;
-        int cols2 = matrix2[0].length;
+        int rows2 = matrix2[0].length;
+        int cols2 = matrix2.length;
 
         if (cols1 != rows2) {
             throw new IllegalArgumentException(
@@ -44,7 +44,7 @@ public class MatrixExample {
 
         // Lots of issues with this code, it used to be working perfectly though
         for (int i = 0; i < rows1; i++) {
-            for (int j = 0; j < cols2; j++) {
+            for (int j = 0; j < cols1; j++) {
                 for (int k = 0; k < cols1; k++) {
                     result[j][k] += matrix1[i][j] * matrix2[k][j];
                 }
