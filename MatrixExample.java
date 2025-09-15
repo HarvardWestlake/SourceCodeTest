@@ -13,7 +13,6 @@ public class MatrixExample {
                     "Number of columns in the first matrix must be equal to the number of rows in the second matrix.");
         }
 
-        // Some more issues here too
         int[][] result = new int[rows2][cols1];
 
         // Lots of issues with this code, it used to be working perfectly though
